@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: kept for Navbar & typography utilities */
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-lead: 20px;
+  --text-lead--line-height: 28px;
+  --text-display: 40px;
+  --text-display--line-height: 48px;
+  --text-hero: 60px;
+  --text-hero--line-height: 64px;
+
+  /* Medical Ice-Blue & Navy Palette (synced with all sections) */
+  --color-canvas: #f5f8fa;
+  --color-surface: #ffffff;
+  --color-surface-ice: #f4f7f9;
+  --color-surface-tint: #e6f1f6;
+  --color-surface-sky: #ddf0fa;
+  --color-border: #dce6ec;
+
+  --color-ink: #173d55;
+  --color-ink-secondary: #466579;
+  --color-ink-muted: #7a93a3;
+
+  --color-action: #173d55;
+  --color-action-hover: #112a3a;
+  --color-action-ink: #ffffff;
+  --color-accent: #2c7da0;
+  --color-accent-bright: #0ea5e9;
+  --color-accent-sky: #a8d5e5;
+  --color-focus: #2c7da0;
+
+  --radius-control: 9999px;
+  --radius-panel: 24px;
+
+  --shadow-panel: 0 12px 36px rgba(23, 61, 85, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-action);
+    color: var(--color-action-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
